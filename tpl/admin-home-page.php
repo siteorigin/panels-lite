@@ -2,6 +2,8 @@
 $install_url = self_admin_url( 'plugin-install.php?tab=plugin-information&amp;plugin=siteorigin-panels&width=600&height=550' );
 $home = get_theme_mod( 'siteorigin_panels_home_page_enabled', siteorigin_panels_lite_setting('home-page-default') );
 $toggle_url = wp_nonce_url(admin_url('admin-ajax.php?action=panels_lite_toggle&panels_new='.($home ? 0 : 1)), 'toggle_panels_home');
+// Without a default layout, the switch has no effect on the home page.
+$has_toggle = siteorigin_panels_lite_setting( 'home-page-default' );
 
 ?>
 <div class="wrap" id="panels-home-page">
@@ -9,15 +11,17 @@ $toggle_url = wp_nonce_url(admin_url('admin-ajax.php?action=panels_lite_toggle&p
 	<h2>
 		<?php echo esc_html( siteorigin_panels_lite_localization('home_page_title') ) ?>
 
+		<?php if ( $has_toggle ) : ?>
 		<a id="panels-toggle-switch" href="<?php echo esc_url($toggle_url) ?>" class="state-<?php echo $home ? 'on' : 'off' ?> subtle-move">
 			<div class="on-text"><?php echo esc_html( siteorigin_panels_lite_localization('on_text') ) ?></div>
-			<div class="off-text"><?php echo esc_html( siteorigin_panels_lite_localization('on_text') ) ?></div>
+			<div class="off-text"><?php echo esc_html( siteorigin_panels_lite_localization('off_text') ) ?></div>
 			<img src="<?php echo esc_url( get_template_directory_uri() ) ?>/inc/panels-lite/css/images/handle.png" class="handle" />
 		</a>
+		<?php endif; ?>
 	</h2>
 
 	<?php echo wpautop( siteorigin_panels_lite_localization('home_install_message') ) ?>
-	<?php if($home) echo wpautop( siteorigin_panels_lite_localization('home_disable_message') ) ?>
+	<?php if ( $home && $has_toggle ) echo wpautop( siteorigin_panels_lite_localization('home_disable_message') ) ?>
 
 	<p class="install-container">
 		<a href="<?php echo esc_url($install_url) ?>" class="install thickbox"><?php echo esc_html( siteorigin_panels_lite_localization('install_plugin') ) ?></a>
